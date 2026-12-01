@@ -8,7 +8,7 @@
       <!-- Download link -->
       <div class="resume-download">
         <a 
-          href="https://drive.google.com/file/d/1OaSpW0gaUUPlmTFySfSt3GvJPMQqmTYL/view?usp=sharing" 
+          href="/cv/ulises-alvarenga-unity-vr-xr.pdf" 
           target="_blank" 
           rel="noopener noreferrer" 
           class="btn-secondary"

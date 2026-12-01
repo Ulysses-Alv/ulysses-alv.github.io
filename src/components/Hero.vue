@@ -13,7 +13,7 @@
         <p class="hero-evidence">Meta Quest &amp; Google Play · Quest optimization: 72 FPS</p>
         <div class="hero-ctas">
           <a href="#games" class="btn-primary">View Shipped Games <span aria-hidden="true">→</span></a>
-          <a href="https://drive.google.com/file/d/1OaSpW0gaUUPlmTFySfSt3GvJPMQqmTYL/view?usp=sharing"
+          <a href="/cv/ulises-alvarenga-unity-vr-xr.pdf"
             target="_blank" rel="noopener noreferrer" class="btn-secondary">Download CV (PDF)</a>
         </div>
         <a href="https://github.com/Ulysses-Alv" target="_blank" rel="noopener noreferrer" class="hero-github">GitHub ↗</a>
