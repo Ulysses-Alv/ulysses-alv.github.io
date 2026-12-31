@@ -41,23 +41,25 @@ export interface GameData {
     techInfo?: string[];       // technical bullet points / tech stack
     keyContributions?: string[]; // Concise descriptions of work contributed
     deepDive?: DeepDiveInfo;   // Expandable deep technical dive
+    caseStudyRoute?: string;   // Optional dedicated engineering case studies route
 }
 
 export const gamesData: GameData[] = [
     {
         slug: 'abduct-and-destroy',
         title: 'Abduct & Destroy',
-        status: 'ongoing',
-        platformLabel: 'Meta Quest 2, 3, 3S, Pro',
-        roleSubtitle: 'Unity / VR Engineer — Gameplay, Architecture & Platform',
+        status: 'shipped',
+        platformLabel: 'Meta Quest 2 / 3',
+        roleSubtitle: 'Studio Soup · Lead Gameplay & VR Systems Programmer · Optimization & Shader Engineer · PR Gatekeeper',
+        caseStudyRoute: '/case-studies/abduct-and-destroy',
         projectFacts: [
-            { label: 'Role', value: 'Unity / VR Engineer' },
-            { label: 'Lifecycle', value: 'Vertical Slice → 1.0' },
-            { label: 'Time', value: '~2 years' },
-            { label: 'Platform', value: 'Meta Quest' },
+            { label: 'Role', value: 'Lead VR / Optimization Eng' },
+            { label: 'Window', value: '24 months' },
+            { label: 'Engine', value: 'Unity 6 · URP Vulkan' },
+            { label: 'Quest 2 Gain', value: '90–95% → 70–80% GPU' },
         ],
-        productionOwnership: 'From the original vertical slice through nearly two years of production and into the upcoming 1.0 release, I remained continuously involved across gameplay, architecture, tooling, debugging, optimization and platform integration.',
-        shortDescription: 'Commercial VR title for Meta Quest. I have worked on the project from its original vertical slice through nearly two years of production and into its upcoming 1.0 release, contributing across most major technical areas: gameplay, architecture, AI, platform integration, tooling and optimization.',
+        productionOwnership: 'Over 24 months at Studio Soup, I owned end-to-end engineering execution from initial prototype to production — authoring 57.9% of commits on HEAD, reviewing and merging ~95% of team PRs, enforcing code standards and EditMode test discipline, and leading the Quest 2 GPU, shader, and build-memory optimization pass.',
+        shortDescription: 'Commercial Meta Quest 2/3 VR action game. Owned gameplay architecture, custom URP/HLSL shaders, and Quest 2 performance from prototype to ship.',
         longDescription: '',
         coverImage: '/img/projects/Abduct-and-Destroy/499313072_1544091070441318_2103478863035313761_n.webp',
         headerType: 'local-mp4',
@@ -72,77 +74,60 @@ export const gamesData: GameData[] = [
         ],
         steamLink: '',
         itchIoLink: '',
-        metaQuestLink: 'https://www.meta.com/es-es/experiences/abduct-destroy-vr-alien-chaos/26535119446173341',
+        metaQuestLink: 'https://www.meta.com/experiences/abduct-destroy-vr-alien-chaos/26535119446173341/',
         playStoreLink: '',
         pressKitLink: '',
-        tags: ['VR', 'Meta Quest', 'Action', 'Sandbox'],
+        tags: ['VR', 'Meta Quest', 'Action', 'Optimization'],
         platforms: ['Meta Quest'],
         techInfo: [
-            'Unity',
-            'C#',
-            'Meta Quest',
-            'OpenXR',
-            'Zenject'
+            'Unity 6000.0.63f1 LTS',
+            'URP (Vulkan, Multiview)',
+            'HLSL / Shader Graph',
+            'Zenject',
+            'Animation Rigging',
+            'UI Toolkit',
+            'NUnit EditMode (697 tests)'
         ],
         keyContributions: [
-            'Core Gameplay & AI: Worked across ship movement, abduction, NPC behaviors, NavMesh navigation, boss encounters, procedural enemy animations and player interactions.',
-            'Architecture & Production: Reworked the vertical-slice codebase into modular Zenject systems, reducing singleton dependencies and enabling new missions, objectives and modes.',
-            'Meta Quest & Performance: Profiled Quest 2 CPU/GPU bottlenecks and optimized occlusion, batching and shaders to meet the 72 FPS target.',
-            'Platform, Tools & Persistence: Integrated OpenXR, Meta APIs and in-app purchases; built editor tools, level-testing workflows and save/load systems.',
+            'Quest 2 optimization: Cut GPU load from 90–95% → 70–80%, raised framerate from ~50 → 65–70 FPS, and trimmed build assets by 126.12 MiB (-19.6%).',
+            'URP & HLSL shaders: Removed stereo Opaque/Depth resolves, switched VFX from Lit to Unlit, and authored zero-texture shaders.',
+            'Mission architecture & tests: Built a 5-mode Zenject gameplay core backed by 697 NUnit EditMode tests.',
+            'Ownership & tooling: Led ~95% of team PR merges and 57.9% of HEAD commits, and shipped custom Editor & batch tools.',
         ],
         deepDive: {
-            summary: 'Engineering decisions made while taking a commercial VR game from an early vertical slice through production iteration on Meta Quest.',
+            summary: 'High-level engineering overview. Open the full engineering case study suite for interactive charts, SVG architecture diagrams, and verbatim HLSL/C# excerpts.',
             sections: [
                 {
-                    heading: 'Architecture & Gameplay Scalability',
+                    heading: 'Quest 2 URP & Build-Memory Optimization',
                     emphasized: true,
                     details: [
-                        'The original vertical-slice structure was too tightly coupled for the volume of gameplay planned for production.',
-                        'Progressively moved gameplay and scene composition to modular Zenject contexts, removing global singleton dependencies and making system boundaries clearer.',
-                        'That structure let new missions, objectives, encounters and alternate gameplay modes extend existing flows instead of forcing large rewrites.'
+                        'Rewrote the abduction field distortion shader to drop Opaque Texture sampling and disabled stereo Opaque and Depth Texture passes on Quest 2 and Quest 3 URP tiers.',
+                        'Switched the explosion erosion VFX shader from Lit to Unlit and disabled shadow casting.',
+                        'Audited SRP Batcher vs. MaterialPropertyBlock sites by instance multiplicity: shared materials for hot-path projectiles, event-driven shared material swaps on player weapons, lazy cloning on disintegration, and deliberate MPB retention on unique cockpit/boss objects.',
+                        'Audited textures and materials to cut BuildReport source asset payload from 642.24 MiB to 516.12 MiB (-126.12 MiB / -19.6%) and standardized 1,253 textures ≤ 1024 via batch Editor tooling.'
                     ]
                 },
                 {
-                    heading: 'Designed to survive changing game design',
+                    heading: '5-Mode Zenject Mission Engine & PR Gatekeeping',
                     emphasized: true,
                     details: [
-                        'The game began with a narrower loop centered on capturing humans, then grew to include mini-objectives, alternate sequences, mini-bosses and different mission flows.',
-                        'With gameplay systems decoupled, these changes could be integrated by extending existing systems rather than rebuilding the core game flow.'
+                        'Composed a struct-event rule engine with polymorphic serialized objectives across 5 distinct VR modes (Normal, DestructionBonus, Boss, GiftDrop, Torture).',
+                        'Extracted pure C# deterministic rules (defense leash geometry, boss ballistics, abduction hose aim solving, ray input arbitration) covered by 697 EditMode NUnit tests.',
+                        'Served as PR Merge Gatekeeper (~95% of team PR merges), enforcing ≤500 changed C# line PR caps, YAML diff summaries, and spec-driven design docs across the team.'
                     ]
                 },
                 {
-                    heading: 'Gameplay Systems & AI',
+                    heading: 'Procedural Shaders, VR Rigging & Boss AI',
                     details: [
-                        'Built and maintained ship movement, the human abduction loop, player interactions, NPC behaviors and NavMesh navigation.',
-                        'Worked on existing and new enemy behaviors, boss encounters, mini-bosses and procedural firing animations for police and enemies; contributions included debugging and integration as well as implementation.'
+                        'Built mobile-first Unlit environment shaders (vertex-offloaded animated billboards, baked-GI snow with static keywords, animated holiday lights) alongside zero-texture Slime Blob and Map Boundary Grid HLSL.',
+                        'Built custom IWeightedAnimationJob abduction hose rigging with live Catmull-Rom swallow paths and a 12-subsystem quadruped Boss with analytical intercept ballistics.'
                     ]
                 },
                 {
-                    heading: 'Meta Quest Performance',
+                    heading: 'Retired Procedural City Prototype',
                     details: [
-                        'Dense, destructible scenes had to remain within standalone headset CPU/GPU and thermal budgets.',
-                        'Profiled with OVR Metrics Tool, Unity Profiler and Frame Debugger; worked on occlusion culling, mesh batching and lightweight Shader Graph/custom shaders to meet the 72 FPS target.'
-                    ]
-                },
-                {
-                    heading: 'XR Platform Integration',
-                    details: [
-                        'Integrated OpenXR and Meta platform APIs, including in-app purchases, and handled Quest-specific testing and debugging across the Android headset build workflow.'
-                    ]
-                },
-                {
-                    heading: 'Internal Tools & Production Workflow',
-                    details: [
-                        'Built Unity Editor utilities, level-testing tools, debugging helpers and production workflows so the team could test content and diagnose issues faster.',
-                        'Implemented save/load workflows including QuickSave integration and functional test coverage for critical flows.'
-                    ]
-                },
-                {
-                    heading: 'Production Iteration & Collaboration',
-                    details: [
-                        'Developed procedural environment-generation systems during earlier production; they were later removed as the game direction evolved.',
-                        'Worked with programmers, artists, modelers, animators, musicians and designers to debug integration issues around animation, rigs and asset setup, translating technical findings into actionable feedback.',
-                        'Later in production, used AI-assisted development within architectural constraints, review practices and functional testing to reduce regressions and keep changes compatible with the codebase.'
+                        'Built an async procedural city generator using Task.Run, 2×2 greedy quad meshing, runtime albedo/normal atlasing, CullingGroup (3 LOD bands), and Graphics.DrawMeshInstanced (1,023 pooled batches).',
+                        'Intentionally retired 88 files (-7,813 lines) in favor of handcrafted scenes with baked lightmaps and PVS occlusion culling for Quest 2 visual quality.'
                     ]
                 }
             ]
@@ -153,6 +138,7 @@ export const gamesData: GameData[] = [
         title: 'AstroPark',
         status: 'shipped',
         platformLabel: 'Meta Quest',
+        roleSubtitle: 'Studio Soup · VR / XR Game Developer',
         shortDescription: 'An astronomy-based VR experience for Meta Quest. Explore asteroids, visit the moon, and discover black holes while learning about the universe through play, interaction, and exploration.',
         longDescription: '',
         coverImage: '/img/projects/AstroPark/Astropark.jpg',
@@ -219,6 +205,7 @@ export const gamesData: GameData[] = [
         title: 'Room Maker',
         status: 'shipped',
         platformLabel: 'Google Play & WebGL',
+        roleSubtitle: 'F.a.R Team · Unity Developer',
         shortDescription: 'A 2D puzzle game with a retro Game Boy aesthetic. Arrange furniture, create combos, and score points by setting up coherent rooms — before you run out of space.',
         longDescription: 'You\'re a lucky guy: first-class furniture keeps arriving non-stop! The problem is you have no room for even one more chair.\n\nMove, rotate, and arrange however you can to create combos, make the most of every corner, and rack up points by setting up coherent rooms.',
         coverImage: 'https://img.itch.zone/aW1nLzEzNTUxNjYzLnBuZw==/315x250%23c/AqpKHb.png',
@@ -273,6 +260,7 @@ export const gamesData: GameData[] = [
         title: 'The Imitation',
         status: 'shipped',
         platformLabel: 'PC & VR (SteamVR / OpenXR)',
+        roleSubtitle: 'Indie · Unity VR / Gameplay Programmer',
         shortDescription: 'First-person survival horror where creatures that mimic exhibits stalk you in a museum. Your only defense: observation and a hand-cranked flashlight.',
         longDescription: 'The statues will attempt to attack you. Shine your flashlight on them and keep looking at them to freeze them in place.\nRepair the electrical door systems to progress through the museum\'s different rooms.',
         coverImage: 'imitation/imagenPrincipal.png',
@@ -326,6 +314,7 @@ export const gamesData: GameData[] = [
         title: 'Wonderland',
         status: 'shipped',
         platformLabel: 'Horizon Worlds (Quest, PC, Mobile)',
+        roleSubtitle: 'Studio Soup · VR / TypeScript Gameplay Developer',
         shortDescription: 'A cross-platform VR experience built in Horizon Worlds. Primarily optimized for Meta Quest, with access on desktop and mobile through Meta\'s web interface.',
         longDescription: '',
         coverImage: '/img/projects/Wonderland/wonderland.jpg',

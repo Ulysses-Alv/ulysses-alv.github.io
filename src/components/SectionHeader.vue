@@ -1,9 +1,6 @@
 <template>
   <div class="section-header-wrapper">
-    <h2 class="section-header">
-      <span class="header-prefix">//</span>
-      <span class="header-title">{{ title }}</span>
-    </h2>
+    <h2 class="section-header">{{ title }}</h2>
     <p v-if="tagline" class="header-tagline">
       {{ tagline }}
     </p>
@@ -33,41 +30,26 @@ export default defineComponent({
 @import '../css/design-system.less';
 
 .section-header-wrapper {
-  margin-bottom: var(--space-10);
+  margin-bottom: var(--space-8);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-border-strong);
 }
 
 .section-header {
-  color: var(--color-white);
+  color: var(--color-text-primary);
   letter-spacing: -0.02em;
-  line-height: 1.25;
+  line-height: 1.15;
   margin: 0;
   font-family: var(--font-display);
-  font-weight: 600;
-  font-size: clamp(1.5rem, 3vw, 2rem);
-  &::before { content: none; }
-}
-
-.header-prefix {
-  color: var(--color-accent);
-  margin-right: var(--space-2);
-}
-
-.header-title {
-  color: var(--color-white);
+  font-weight: 700;
+  font-size: clamp(1.5rem, 2.5vw, 2.05rem);
 }
 
 .header-tagline {
-  margin-top: var(--space-3);
-  font-size: var(--text-lg);
+  margin: var(--space-2) 0 0;
+  font-size: 1.0625rem;
   color: var(--color-text-secondary);
-  max-width: 60rem;
-  line-height: var(--leading-relaxed);
-
-  :deep(.gradient-text) {
-    background: linear-gradient(135deg, var(--color-accent) 0%, var(--color-accent-pink) 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
+  max-width: 64ch;
+  line-height: 1.6;
 }
 </style>

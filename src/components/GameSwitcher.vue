@@ -1,10 +1,10 @@
 <template>
   <div class="game-switcher">
-    <!-- Tab bar -->
     <nav class="tab-bar" aria-label="Game tabs">
       <button
         v-for="game in gamesData"
         :key="game.slug"
+        type="button"
         :class="['tab-button', { 'tab-button--active': game.slug === currentSlug }]"
         :aria-pressed="game.slug === currentSlug"
         @click="selectGame(game.slug)"
@@ -13,7 +13,6 @@
       </button>
     </nav>
 
-    <!-- Active game detail -->
     <GameDetail v-if="activeGame" :game="activeGame" class="game-detail-wrapper" />
   </div>
 </template>
@@ -74,51 +73,51 @@ export default defineComponent({
 .game-switcher {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: var(--space-10);
+  gap: var(--space-8);
 }
 
 .tab-bar {
-  display: inline-flex;
+  display: flex;
   flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-2);
-  padding: var(--space-2);
-  background: var(--color-surface);
-  border: 1px solid rgba(var(--color-accent-rgb), 0.15);
-  border-radius: var(--radius-lg);
-  width: auto;
+  gap: 0;
+  border: 1px solid var(--color-border-strong);
+  background: #0F131B;
+  width: 100%;
 }
 
 .tab-button {
   appearance: none;
-  padding: var(--space-2) var(--space-4);
+  display: inline-flex;
+  align-items: center;
+  padding: 0.8rem 1.3rem;
   background: transparent;
-  color: rgba(244, 244, 245, 0.7);
-  font-family: var(--font-sans);
-  font-size: var(--text-base);
-  font-weight: var(--font-medium);
-  border: 1px solid transparent;
-  border-radius: var(--radius-md);
+  color: var(--color-text-secondary);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  border: none;
+  border-right: 1px solid var(--color-border);
   cursor: pointer;
-  transition: color var(--transition-fast), background var(--transition-fast), border-color var(--transition-fast);
+  transition: color var(--transition-fast), background var(--transition-fast);
 
   &:hover {
-    color: var(--color-white);
-    background: rgba(var(--color-accent-rgb), 0.08);
+    color: var(--color-text-primary);
+    background: var(--color-surface-raised);
   }
 
   &:focus-visible {
-    outline: 2px solid var(--color-accent);
-    outline-offset: 2px;
+    outline: 2px solid var(--color-amber);
+    outline-offset: -2px;
   }
 }
 
 .tab-button--active {
   color: var(--color-white);
-  background: var(--color-button);
-  border-color: rgba(var(--color-accent-rgb), 0.3);
-  font-weight: var(--font-semibold);
+  background: var(--color-cobalt);
+
+  &:hover {
+    background: var(--color-cobalt-hover);
+  }
 }
 
 .game-detail-wrapper {

@@ -1,44 +1,52 @@
-// Design System — CSS Custom Properties
-// Midnight blue surfaces, warm text, and restrained blue accents.
+// Design System — Devkit Binder Dark
+// Deep-space obsidian void, matte gunmetal chassis, bone-white ink, cobalt & safety-amber index tabs.
 
 :root {
   // === Color Palette ===
-  --color-bg: #111B2D;
-  --color-bg-deep: #182A45;
-  --color-accent: #8CAFF1;
-  --color-accent-dim: #B0CAFA;
-  --color-accent-glow: rgba(140, 175, 241, 0.12); // Glow shadow color
-  --color-accent-pink: #7598D9;
-  --color-warning: #D8B783;      // Amber for in-development status
-  --color-text-primary: #F0EEE9; // Primary text
-  --color-text-muted: #BAC6D8;  // Muted text
-  --color-surface: #1A2940;
-  --color-white: #F0EEE9;
+  --color-space: #07090D;
+  --color-bg: #0B0D12;
+  --color-bg-deep: #10141C;
+  --color-surface: #151922;
+  --color-surface-raised: #1B212E;
+  --color-border: #283142;
+  --color-border-strong: #3B475E;
 
-  --color-button: #3969BD;
-  --color-button-hover: #315CA6;
-  --color-border: #344965;
-  --color-accent-rgb: 140, 175, 241;
-  --color-text-secondary: #BAC6D8;
-  --space-1-5: 0.375rem;
-  --space-2-5: 0.625rem;
+  --color-text-primary: #ECEAE2;
+  --color-white: #ECEAE2;
+  --color-text-secondary: #A6B0C0;
+  --color-text-muted: #8E99AC;
+
+  --color-accent: #5B92FF;
+  --color-accent-dim: #EAB308;
+  --color-accent-pink: #EAB308;
+  --color-accent-rgb: 37, 99, 235;
+  --color-accent-glow: none;
+
+  --color-cobalt: #2563EB;
+  --color-cobalt-hover: #1D4ED8;
+  --color-amber: #EAB308;
+  --color-warning: #EAB308;
+  --color-amber-ink: #0B0D12;
+
+  --color-button: #2563EB;
+  --color-button-hover: #1D4ED8;
 
   // === Typography ===
-  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Space Grotesk', 'Inter', sans-serif;
-  --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+  --font-display: 'Bai Jamjuree', system-ui, sans-serif;
+  --font-sans: 'Public Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Fira Code', ui-monospace, SFMono-Regular, monospace;
 
-  // Font sizes — fluid scale
-  --text-xs: 0.75rem;     // 12px
-  --text-sm: 0.875rem;    // 14px
-  --text-base: 1rem;      // 16px
-  --text-lg: 1.125rem;   // 18px
-  --text-xl: 1.25rem;     // 20px
-  --text-2xl: 1.5rem;     // 24px
-  --text-3xl: 1.875rem;   // 30px
-  --text-4xl: 2.25rem;    // 36px
-  --text-5xl: 3rem;       // 48px
-  --text-6xl: 3.75rem;    // 60px
+  // Font sizes
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+  --text-5xl: 3rem;
+  --text-6xl: 3.75rem;
 
   // Font weights
   --font-normal: 400;
@@ -47,53 +55,55 @@
   --font-bold: 700;
 
   // Line heights
-  --leading-tight: 1.25;
+  --leading-tight: 1.2;
   --leading-normal: 1.5;
-  --leading-relaxed: 1.75;
+  --leading-relaxed: 1.7;
 
   // === Spacing Scale ===
-  --space-1: 0.25rem;   // 4px
-  --space-2: 0.5rem;    // 8px
-  --space-3: 0.75rem;   // 12px
-  --space-4: 1rem;      // 16px
-  --space-5: 1.25rem;  // 20px
-  --space-6: 1.5rem;   // 24px
-  --space-8: 2rem;      // 32px
-  --space-10: 2.5rem;  // 40px
-  --space-12: 3rem;     // 48px
-  --space-14: 3.5rem;  // 56px
-  --space-16: 4rem;     // 64px
-  --space-20: 5rem;     // 80px
-  --space-24: 6rem;     // 96px
-  --space-32: 8rem;     // 128px
+  --space-1: 0.25rem;
+  --space-1-5: 0.375rem;
+  --space-2: 0.5rem;
+  --space-2-5: 0.625rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-14: 3.5rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+  --space-32: 8rem;
 
-  // === Border Radius ===
-  --radius-sm: 0.375rem;  // 6px
-  --radius-md: 0.75rem;   // 12px
-  --radius-lg: 1rem;      // 16px
-  --radius-xl: 1.5rem;    // 24px
-  --radius-full: 9999px;  // Pill shape
+  // === Architectural Zero-Radius Geometry ===
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 0px;
+  --radius-full: 2px;
 
-  // === Transitions & Animations ===
-  --transition-fast: 150ms ease;
-  --transition-base: 250ms ease;
-  --transition-slow: 400ms ease;
-  --transition-spring: 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  // === Motion ===
+  --transition-fast: 120ms ease;
+  --transition-base: 200ms ease;
+  --transition-slow: 360ms ease;
+  --ease-binder: cubic-bezier(0.22, 1.06, 0.36, 1);
+  --transition-spring: 520ms cubic-bezier(0.22, 1.06, 0.36, 1);
 
-  // Animation durations
-  --duration-fast: 150ms;
-  --duration-base: 250ms;
-  --duration-slow: 400ms;
+  --duration-fast: 120ms;
+  --duration-base: 200ms;
+  --duration-slow: 360ms;
   --duration-twinkle: 3s ease-in-out infinite;
   --duration-float: 6s ease-in-out infinite;
 
-  // === Shadows & Glows ===
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
-  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.4);
-  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.5);
-  --glow-accent: 0 4px 12px rgba(0, 0, 0, 0.16);
-  --glow-accent-lg: 0 8px 24px rgba(0, 0, 0, 0.2);
-  --glow-pink: 0 4px 12px rgba(0, 0, 0, 0.16);
+  // === Flat Shadows & Zero Glows ===
+  --shadow-sm: none;
+  --shadow-md: none;
+  --shadow-lg: none;
+  --glow-accent: none;
+  --glow-accent-lg: none;
+  --glow-pink: none;
 
   // === Z-Index Scale ===
   --z-base: 0;

@@ -1,51 +1,43 @@
 <template>
-  <div class="space-background" aria-hidden="true">
-    <div class="space-layer space-layer--0" />
-    <!-- Layer 1 (nebula): slow, transform written by RAF loop -->
-    <div ref="layer1El" class="space-layer space-layer--1" />
-    <!-- Layers 2-3 (stars): oversized inner div, transform written directly by RAF loop -->
-    <div class="space-layer-oversized-wrapper">
-      <div
-        ref="layer2El"
-        class="space-layer space-layer--2 space-layer--dynamic"
-      />
+  <div class="space-background" :class="{ 'space-background--active': active }">
+    <div class="space-layer space-layer--0" aria-hidden="true" />
+    <div ref="layer1El" class="space-layer space-layer--1" aria-hidden="true" />
+    <div class="space-layer-oversized-wrapper" aria-hidden="true">
+      <div ref="layer2El" class="space-layer space-layer--2 space-layer--dynamic" />
     </div>
-    <div class="space-layer-oversized-wrapper">
-      <div
-        ref="layer3El"
-        class="space-layer space-layer--3 space-layer--dynamic"
-      />
+    <div class="space-layer-oversized-wrapper" aria-hidden="true">
+      <div ref="layer3El" class="space-layer space-layer--3 space-layer--dynamic" />
     </div>
-    <!-- Ship wrapper: transform written directly by RAF loop -->
-    <div ref="shipWrapperEl" class="ship-wrapper" :style="shipWrapperFilterStyle">
+
+    <!-- Static ship on the left corridor facing right (no radar, no WASD hint, zero idle loop) -->
+    <div ref="shipWrapperEl" class="ship-wrapper" :style="shipWrapperFilterStyle" aria-hidden="true">
       <img
         class="spaceship"
         :src="spaceshipImage"
         alt=""
-        width="130"
-        height="130"
+        width="88"
+        height="88"
       />
       <div
+        v-if="active"
         class="exhaust"
         :class="{ 'exhaust--active': exhaustIntensity > 0 }"
         :style="exhaustStyle"
       />
     </div>
-    <!-- Score display: written directly by the RAF loop via innerText. -->
-    <div ref="scoreDisplayEl" class="score-display">000000</div>
-    <!-- WASD controls: fixed position, doesn't move with ship -->
-    <img
-      class="wasd-controls"
-      :src="wasdImage"
-      alt="WASD controls"
-      width="80"
-      height="50"
-    />
+
+    <!-- Active minigame HUD — hidden completely when portfolio is open -->
+    <div v-if="active" class="game-hud">
+      <div ref="scoreDisplayEl" class="score-display">000000</div>
+      <button type="button" class="exit-game-btn" @click="$emit('exit')">
+        Return to portfolio (Esc)
+      </button>
+    </div>
   </div>
 </template>
 
 <script lang="ts">
-import { defineComponent, computed, ref, onMounted, onBeforeUnmount, type PropType } from 'vue';
+import { defineComponent, computed, ref, toRef, onMounted, onBeforeUnmount } from 'vue';
 import {
   useSpaceNavigation,
   generateNebulaCanvas,
@@ -55,34 +47,43 @@ import {
   STAR_APPEARANCE,
 } from '../composables/useSpaceNavigation';
 import spaceshipImage from '../spaceship/Player-1.2.png';
-import wasdImage from '../spaceship/wasd.png';
 
 export default defineComponent({
   name: 'SpaceBackground',
   props: {
-    heroRef: {
-      type: Object as PropType<HTMLElement | null>,
-      default: null,
+    active: {
+      type: Boolean,
+      default: false,
+    },
+    disabled: {
+      type: Boolean,
+      default: false,
     },
   },
-  setup(props) {
+  emits: ['activate', 'exit'],
+  setup(props, { emit }) {
+    const activeRef = toRef(props, 'active');
+    const disabledRef = toRef(props, 'disabled');
+
     const {
       speed,
       score,
       registerLayerEl,
       registerShipEl,
       registerScoreEl,
-    } = useSpaceNavigation(props.heroRef);
+    } = useSpaceNavigation(
+      activeRef,
+      () => emit('activate'),
+      () => emit('exit'),
+      disabledRef,
+    );
 
-    // Template refs — registered with the composable after mount so the RAF
-    // loop can write style.transform directly without going through Vue.
     const layer1El = ref<HTMLElement | null>(null);
     const layer2El = ref<HTMLElement | null>(null);
     const layer3El = ref<HTMLElement | null>(null);
     const shipWrapperEl = ref<HTMLElement | null>(null);
     const scoreDisplayEl = ref<HTMLElement | null>(null);
 
-    // Track blob URLs so we can revoke them on unmount to free GPU memory.
     const blobUrls: string[] = [];
 
     onMounted(() => {
@@ -92,20 +93,16 @@ export default defineComponent({
       registerShipEl(shipWrapperEl.value);
       registerScoreEl(scoreDisplayEl.value);
 
-      // Capture element refs for use inside the async callback.
       const l1 = layer1El.value;
       const l2 = layer2El.value;
       const l3 = layer3El.value;
 
-      // Generate tiles asynchronously after the first paint so the page
-      // renders immediately without blocking the main thread.
-      // toBlob() is async — the canvas draw is sync but PNG encoding is async.
       const generateTiles = async () => {
         const [nebula1, nebula2, stars2, stars3] = await Promise.all([
           generateNebulaCanvas(42),
           generateNebulaCanvas(137),
-          generateStarCanvas(123, STAR_LAYER_2_COUNT, 1, 1.5, 0.3, 0.5, STAR_APPEARANCE),
-          generateStarCanvas(456, STAR_LAYER_3_COUNT, 1.5, 2.5, 0.7, 0.9, STAR_APPEARANCE),
+          generateStarCanvas(123, STAR_LAYER_2_COUNT, 1, 1.5, 0.3, 0.6, STAR_APPEARANCE),
+          generateStarCanvas(456, STAR_LAYER_3_COUNT, 1.2, 2.2, 0.55, 0.95, STAR_APPEARANCE),
         ]);
         blobUrls.push(nebula1, nebula2, stars2, stars3);
 
@@ -117,10 +114,8 @@ export default defineComponent({
         if (l3) l3.style.backgroundImage = `url(${stars3})`;
       };
 
-      // requestIdleCallback: runs after first paint when browser is idle.
-      // Fallback for Safari < 16.
       if ('requestIdleCallback' in window) {
-        requestIdleCallback(() => { void generateTiles(); }, { timeout: 500 });
+        requestIdleCallback(() => { void generateTiles(); }, { timeout: 300 });
       } else {
         setTimeout(() => { void generateTiles(); }, 0);
       }
@@ -130,33 +125,32 @@ export default defineComponent({
       blobUrls.forEach((url) => URL.revokeObjectURL(url));
     });
 
-    // exhaustIntensity drives the exhaust flame and the ship glow filter.
-    // speed is the only reactive value the RAF loop writes — one ref per frame.
     const exhaustIntensity = computed(() =>
-      Math.min(Math.abs(speed.value) / 800, 1),
+      activeRef.value ? Math.min(Math.abs(speed.value) / 800, 1) : 0,
     );
 
-    // Only the filter on the ship wrapper needs reactive updates — position/rotation
-    // is written directly to the DOM by the RAF loop.
     const shipWrapperFilterStyle = computed(() => {
+      if (!activeRef.value) {
+        return { filter: 'drop-shadow(0 0 6px rgba(236, 234, 226, 0.14))' };
+      }
       const ei = Math.round(exhaustIntensity.value * 20) / 20;
       const filter = ei < 0.01
-        ? 'drop-shadow(0 0 12px rgba(0, 229, 255, 0.55))'
-        : `drop-shadow(0 0 ${Math.round(12 + ei * 28)}px rgba(0, 229, 255, ${(0.55 + ei * 0.3).toFixed(2)}))`;
+        ? 'drop-shadow(0 0 6px rgba(236, 234, 226, 0.18))'
+        : `drop-shadow(0 0 ${Math.round(8 + ei * 14)}px rgba(234, 179, 8, ${(0.28 + ei * 0.35).toFixed(2)}))`;
       return { filter };
     });
 
     const exhaustStyle = computed(() => {
       const i = exhaustIntensity.value;
-      const height = i > 0.05 ? Math.floor(20 + i * 28) : 0;
+      const height = i > 0.05 ? Math.floor(14 + i * 22) : 0;
       return {
-        opacity: i > 0.05 ? (0.6 + i * 0.4).toFixed(2) : 0,
+        opacity: i > 0.05 ? (0.65 + i * 0.35).toFixed(2) : 0,
         height: `${height}px`,
-        width: `${Math.floor(6 + i * 14)}px`,
-        marginLeft: `${Math.floor(-3 - i * 7)}px`,
+        width: `${Math.floor(4 + i * 10)}px`,
+        marginLeft: `${Math.floor(-2 - i * 5)}px`,
         marginTop: '0px',
         transition: 'opacity 80ms linear, height 120ms ease-out, width 120ms ease-out',
-        background: i > 0.05 ? '#ff6600' : 'transparent',
+        background: i > 0.05 ? '#EAB308' : 'transparent',
       };
     });
 
@@ -170,7 +164,6 @@ export default defineComponent({
       exhaustStyle,
       exhaustIntensity,
       spaceshipImage,
-      wasdImage,
       score,
     };
   },
@@ -181,32 +174,12 @@ export default defineComponent({
 @import '../css/variables.less';
 
 .space-background {
-  position: absolute;
+  position: fixed;
   inset: 0;
   overflow: clip;
   z-index: 0;
   pointer-events: none;
-}
-
-.space-background::before,
-.space-background::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 120px;
-  z-index: 10;
-  pointer-events: none;
-}
-
-.space-background::before {
-  top: 0;
-  background: linear-gradient(to bottom, rgba(0, 0, 20, 0.95) 0%, rgba(0, 0, 20, 0.7) 40%, transparent 100%);
-}
-
-.space-background::after {
-  bottom: 0;
-  background: linear-gradient(to top, rgba(0, 0, 20, 0.95) 0%, rgba(0, 0, 20, 0.7) 40%, transparent 100%);
+  background: var(--color-space);
 }
 
 .space-layer {
@@ -216,9 +189,14 @@ export default defineComponent({
 }
 
 .space-layer--0 {
-  background: radial-gradient(ellipse at 50% 30%, var(--color-bg-deep) 0%, var(--color-bg) 40%, #000000 100%);
+  background:
+    radial-gradient(ellipse at 12% 50%, #111722 0%, #07090D 58%),
+    linear-gradient(180deg, #07090D 0%, #06080B 100%);
 }
 
+.space-layer--1 {
+  opacity: 0.85;
+}
 
 .space-layer-oversized-wrapper {
   position: absolute;
@@ -227,8 +205,6 @@ export default defineComponent({
 }
 
 .space-layer--dynamic {
-  /* Oversized so translate() never reveals blank edges.
-     One extra tile (4096px) in each direction; centered via negative inset. */
   position: absolute;
   top: -2048px;
   left: -2048px;
@@ -239,84 +215,103 @@ export default defineComponent({
 }
 
 .ship-wrapper {
-  position: absolute;
-  right: 10%;
+  position: fixed;
+  left: clamp(18px, 2.2vw, 38px);
   top: 50%;
-  width: 130px;
-  height: 130px;
+  width: 88px;
+  height: 88px;
   z-index: 1;
-  /* Initial transform — overwritten by RAF loop every frame */
-  transform: translateY(-50%) rotate(-90deg);
+  transform: translateY(-50%) rotate(90deg);
+  pointer-events: none;
+
+  @media (max-width: 1279px) {
+    display: none;
+  }
+}
+
+.space-background--active .ship-wrapper {
+  @media (max-width: 1279px) {
+    display: block;
+  }
 }
 
 .spaceship {
   position: absolute;
   inset: 0;
-  width: 130px;
-  height: 130px;
+  width: 88px;
+  height: 88px;
   object-fit: contain;
   pointer-events: none;
 }
 
-.wasd-controls {
-  position: absolute;
-  right: 10%;
-  top: 60%;
-  width: 130px;
-  height: 130px;
-  z-index: 1;
-  object-fit: contain;
-  pointer-events: none;
-  filter: invert(1);
+.game-hud {
+  position: fixed;
+  top: 24px;
+  right: 24px;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  z-index: 200;
+  pointer-events: auto;
 }
 
 .score-display {
-  position: absolute;
-  right: 10%;
-  top: 40%;
-  font-family: 'Courier New', monospace;
-  font-size: 28px;
-  font-weight: bold;
-  color: #fff;
-  text-shadow: 0 0 10px rgba(0, 229, 255, 0.8), 0 0 20px rgba(0, 229, 255, 0.4);
-  z-index: 10;
-  pointer-events: none;
-  letter-spacing: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--color-text-primary);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.14em;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--color-border-strong);
+  background: rgba(11, 13, 18, 0.9);
+}
+
+.exit-game-btn {
+  appearance: none;
+  padding: 0.5rem 0.95rem;
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border-strong);
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+
+  &:hover {
+    background: var(--color-amber);
+    border-color: var(--color-amber);
+    color: var(--color-amber-ink);
+  }
 }
 
 .exhaust {
   position: absolute;
-  /* centered horizontally, behind the ship */
   left: 50%;
-  top: 108%;
-  /* Origin at top (near ship) so flame stretches downward */
+  top: 105%;
   transform-origin: center top;
-  border-radius: 50% 50% 40% 40% / 20% 20% 80% 80%;
   pointer-events: none;
-  /* radial gradient: hot white/yellow at top → orange → red → transparent at tail */
-  background: radial-gradient(
-    ellipse at 50% 20%,
-    rgba(255, 255, 200, 0.95) 0%,
-    rgba(255, 220, 50, 0.9) 15%,
-    rgba(255, 140, 0, 0.85) 35%,
-    rgba(255, 60, 0, 0.75) 55%,
-    rgba(200, 20, 0, 0.6) 72%,
-    transparent 100%
-  );
 }
 
 .exhaust--active {
-  animation: exhaustPulse 350ms ease-in-out infinite alternate;
+  animation: exhaustPulse 280ms ease-in-out infinite alternate;
 }
 
 @keyframes exhaustPulse {
   from {
-    transform: scaleX(0.9) scaleY(0.95);
+    transform: scaleX(0.9) scaleY(0.92);
     filter: brightness(0.85);
   }
   to {
-    transform: scaleX(1.1) scaleY(1.05);
-    filter: brightness(1.0);
+    transform: scaleX(1.08) scaleY(1.06);
+    filter: brightness(1.05);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .exhaust--active {
+    animation: none;
   }
 }
 </style>

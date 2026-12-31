@@ -56,7 +56,6 @@ export default defineComponent({
         return otherProjectsData;
       }
       const relevantIds = currentConfig.value.relevantProjectIds;
-      // Show relevant ones first or filter to relevant
       const relevant = otherProjectsData.filter((t) => relevantIds.includes(t.id));
       return relevant.length > 0 ? relevant : otherProjectsData;
     });
@@ -76,15 +75,14 @@ export default defineComponent({
 @import '../css/design-system.less';
 
 .tools-section {
-  padding: var(--space-20) 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding: var(--space-14) 0;
+  border-bottom: 1px solid var(--color-border);
 }
 
 .tools-section-header {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
-  margin-bottom: var(--space-8);
 
   @media (min-width: 768px) {
     flex-direction: row;
@@ -97,23 +95,20 @@ export default defineComponent({
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  background: rgba(var(--color-accent-rgb), 0.08);
-  border: 1px solid rgba(var(--color-accent-rgb), 0.3);
-  border-radius: var(--radius-full);
-  padding: 0.35rem 0.85rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  padding: 0.35rem 0.75rem;
+  font-family: var(--font-mono);
   font-size: var(--text-xs);
-  color: var(--color-white);
+  color: var(--color-text-primary);
   align-self: flex-start;
-}
-
-.lens-filter-icon {
-  font-size: 0.9rem;
 }
 
 .lens-filter-reset {
   background: transparent;
   border: none;
-  color: var(--color-accent-pink);
+  color: var(--color-amber);
+  font-family: var(--font-mono);
   font-size: var(--text-xs);
   font-weight: var(--font-semibold);
   cursor: pointer;
@@ -122,14 +117,16 @@ export default defineComponent({
   text-decoration: underline;
 
   &:hover {
-    color: var(--color-white);
+    color: var(--color-text-primary);
   }
 }
 
 .tools-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: var(--space-6);
+  gap: 0;
+  border-top: 1px solid var(--color-border-strong);
+  border-left: 1px solid var(--color-border-strong);
 
   @media (min-width: 768px) {
     grid-template-columns: repeat(2, 1fr);

@@ -24,6 +24,17 @@ export function createRouter(){
         redirect: '/#games'
       },
 
+      // Abduct & Destroy Engineering Case Studies
+      {
+        path: '/case-studies/abduct-and-destroy',
+        name: 'AbductDestroyCaseStudies',
+        component: () => import('../views/AbductDestroyCaseStudies.vue')
+      },
+      {
+        path: '/case-studies',
+        redirect: '/case-studies/abduct-and-destroy'
+      },
+
       // Catch-all for 404
       {
         path: '/:pathMatch(.*)',
@@ -36,10 +47,14 @@ export function createRouter(){
         return savedPosition;
       }
       if (to.hash) {
-        return {
-          el: to.hash,
-          behavior: 'smooth'
-        };
+        return new Promise((resolve) => {
+          setTimeout(() => {
+            resolve({
+              el: to.hash,
+              behavior: 'smooth'
+            });
+          }, to.path === from.path ? 0 : 120);
+        });
       }
       return { top: 0, behavior: 'smooth' };
     }

@@ -2,6 +2,34 @@ import ProjectData from '@/data/ProjectData';
 
 export const otherProjectsData: ProjectData[] = [
     new ProjectData(
+        'unity-lightmap-switcher',
+        'Lightmap Switcher for Unity',
+        '',
+        '#8CAFF1',
+        false,
+        false,
+        'Unity 6 UPM package to switch pre-baked lightmaps, skyboxes, additive lighting scenes, and optional material overrides at runtime.',
+        'https://github.com/Ulysses-Alv/unity-lightmap-switcher',
+        undefined,
+        'Unity UPM Package',
+        ['Unity 6', 'C#', 'UPM', 'Baked Lighting'],
+        'View on GitHub'
+    ),
+    new ProjectData(
+        'impostor-for-unity',
+        'Impostor for Unity',
+        '',
+        '#8CAFF1',
+        false,
+        false,
+        'Bake static props into camera-facing multi-view impostor prefabs for their last LOD in Unity 6.3 URP.',
+        'https://github.com/Ulysses-Alv/impostor-for-unity',
+        undefined,
+        'Unity UPM Package',
+        ['Unity 6.3', 'URP', 'C#', 'LOD Baking'],
+        'View on GitHub'
+    ),
+    new ProjectData(
         'fitapp',
         'FitApp & FitWeb',
         '',

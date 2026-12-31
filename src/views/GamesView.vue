@@ -1,7 +1,10 @@
 <template>
   <section id="games" class="games-section">
     <div class="container">
-      <SectionHeader title="Shipped Games & Projects" tagline="Commercial releases, VR experiences, and gameplay systems." />
+      <SectionHeader
+        title="Shipped Games & Projects"
+        tagline="Commercial releases, VR experiences, and gameplay systems."
+      />
 
       <GameSwitcher />
     </div>
@@ -27,7 +30,7 @@ export default defineComponent({
 @import '../css/design-system.less';
 
 .games-section {
-  padding: var(--space-20) 0;
+  padding: var(--space-14) 0;
+  border-bottom: 1px solid var(--color-border);
 }
-
 </style>

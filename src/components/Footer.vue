@@ -2,64 +2,53 @@
   <footer class="site-footer" :data-build-version="appVersion">
     <div class="container">
       <div class="footer-grid">
-        <!-- Brand + Bio -->
         <div class="footer-brand">
-          <a href="#home" class="footer-logo">
+          <router-link to="/#home" class="footer-logo">
             <span class="logo-avatar">
-              <img :src="`img/1694482121256.jpeg`" alt="Ulises" width="56" height="56" />
+              <img src="/img/1694482121256.jpeg" alt="Ulises Alvarenga" width="44" height="44" />
             </span>
-            <span class="logo-name">Ulises</span>
-          </a>
+            <span class="logo-name">Ulises Alvarenga</span>
+          </router-link>
           <p class="footer-bio">
-            Unity XR & Software Engineer. Gameplay, VR/XR and developer tools.
+            Unity VR / XR Developer — Meta Quest, Optimization &amp; Shaders.
           </p>
         </div>
 
-        <!-- Site Links -->
         <div class="footer-links">
           <h4 class="footer-heading">Site</h4>
           <ul class="link-list">
-            <li><a href="#games">Games</a></li>
-            <li><a href="#tools">Tools</a></li>
-            <li><a href="#experience">Experience</a></li>
+            <li><router-link to="/#games">Games</router-link></li>
+            <li><router-link to="/case-studies/abduct-and-destroy">Case Studies</router-link></li>
+            <li><router-link to="/#tools">Tools</router-link></li>
+            <li><router-link to="/#experience">Experience</router-link></li>
             <li><a href="mailto:ulises.j.alvarenga@gmail.com">Contact</a></li>
           </ul>
         </div>
 
-        <!-- Social Links -->
         <div class="footer-social">
           <h4 class="footer-heading">Find me</h4>
           <ul class="social-grid">
             <li>
-              <a href="https://www.linkedin.com/in/alvarenga-ulises/" target="_blank" rel="noopener noreferrer">
-                LinkedIn
-              </a>
+              <a href="https://www.linkedin.com/in/alvarenga-ulises/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
             </li>
             <li>
-              <a href="https://github.com/Ulysses-Alv" target="_blank" rel="noopener noreferrer">
-                GitHub
-              </a>
+              <a href="https://github.com/Ulysses-Alv" target="_blank" rel="noopener noreferrer">GitHub</a>
             </li>
             <li>
-              <a href="mailto:ulises.j.alvarenga@gmail.com">
-                Email
-              </a>
+              <a href="mailto:ulises.j.alvarenga@gmail.com">Email</a>
             </li>
             <li>
-              <a href="https://vlys.com.ar" target="_blank" rel="noopener noreferrer">
-                Website
-              </a>
+              <a href="https://vlys.com.ar" target="_blank" rel="noopener noreferrer">Website</a>
             </li>
           </ul>
         </div>
       </div>
 
-      <!-- Bottom bar -->
       <div class="footer-bottom">
-        <p class="copyright">© 2026 Ulises Alvarenga. All rights reserved.</p>
+        <p class="copyright">© 2026 Ulises Alvarenga. All rights reserved. <span class="build-tag">BUILD {{ appVersion }}</span></p>
         <div class="legal-links">
-          <a href="#home">Privacy</a>
-          <a href="#home">Terms</a>
+          <router-link to="/#home">Home</router-link>
+          <router-link to="/case-studies/abduct-and-destroy">Case Studies</router-link>
           <a href="mailto:ulises.j.alvarenga@gmail.com">Email</a>
         </div>
       </div>
@@ -76,11 +65,11 @@ export default defineComponent({
   name: 'Footer',
   setup() {
     onMounted(() => {
-      console.log(`%c🚀 Build: ${APP_VERSION}`, 'color: #00e5ff; font-weight: bold;');
+      console.log(`%c🚀 Build: ${APP_VERSION}`, 'color: #EAB308; font-weight: bold;');
       (window as any).__APP_VERSION__ = APP_VERSION;
     });
     return { appVersion: APP_VERSION };
-  }
+  },
 });
 </script>
 
@@ -89,30 +78,20 @@ export default defineComponent({
 @import '../css/design-system.less';
 
 .site-footer {
-  margin-top: var(--space-8);
-  padding: var(--space-16) 0 var(--space-8);
-  background: linear-gradient(
-    to bottom,
-    transparent,
-    rgba(17, 27, 45, 0.8)
-  );
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding: var(--space-12) 0 var(--space-8);
+  background: #0E1219;
+  border-top: 1px solid var(--color-border-strong);
 }
 
 .footer-grid {
   display: grid;
-  gap: var(--space-10);
-  margin-bottom: var(--space-12);
+  gap: var(--space-8);
+  margin-bottom: var(--space-10);
 
   @media (min-width: 768px) {
     grid-template-columns: 1.4fr 1fr 1fr;
-    gap: var(--space-12);
+    gap: var(--space-10);
   }
-}
-
-// === Brand ===
-.footer-brand {
-  max-width: 400px;
 }
 
 .footer-logo {
@@ -120,52 +99,43 @@ export default defineComponent({
   align-items: center;
   gap: var(--space-3);
   text-decoration: none;
-  margin-bottom: var(--space-4);
+  margin-bottom: var(--space-3);
 }
 
 .logo-avatar {
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--color-border-strong);
   overflow: hidden;
-  ring: 1px solid rgba(255, 255, 255, 0.15);
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.15);
-  transition: box-shadow var(--transition-fast);
 
   img {
     width: 100%;
     height: 100%;
     object-fit: cover;
   }
-
-  .footer-logo:hover & {
-    box-shadow: 0 0 0 1px rgba(var(--color-accent-rgb), 0.4), var(--glow-accent);
-  }
 }
 
 .logo-name {
   font-family: var(--font-display);
-  font-size: var(--text-lg);
-  font-weight: var(--font-semibold);
-  color: var(--color-white);
-  letter-spacing: -0.02em;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  letter-spacing: -0.01em;
 }
 
 .footer-bio {
   font-size: var(--text-sm);
-  line-height: var(--leading-relaxed);
+  line-height: 1.55;
   color: var(--color-text-secondary);
+  margin: 0;
 }
 
-// === Links Column ===
 .footer-heading {
   font-family: var(--font-display);
-  font-size: var(--text-sm);
-  font-weight: var(--font-semibold);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--color-text-secondary);
-  margin-bottom: var(--space-4);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-amber);
+  margin: 0 0 var(--space-3);
 }
 
 .link-list {
@@ -174,48 +144,46 @@ export default defineComponent({
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: 0.5rem;
 
   a {
     font-size: var(--text-sm);
     color: var(--color-text-secondary);
     text-decoration: none;
-    transition: color var(--transition-fast);
 
     &:hover {
-      color: var(--color-white);
+      color: var(--color-text-primary);
+      text-decoration: underline;
     }
   }
 }
 
-// === Social Column ===
 .social-grid {
   list-style: none;
   padding: 0;
-  margin: 0 0 var(--space-4) 0;
+  margin: 0;
   display: grid;
   grid-template-columns: repeat(2, auto);
-  gap: var(--space-2) var(--space-4);
+  gap: 0.5rem var(--space-6);
 
   a {
     font-size: var(--text-sm);
     color: var(--color-text-secondary);
     text-decoration: none;
-    transition: color var(--transition-fast);
 
     &:hover {
       color: var(--color-accent);
+      text-decoration: underline;
     }
   }
 }
 
-// === Bottom Bar ===
 .footer-bottom {
   display: flex;
   flex-direction: column;
-  gap: var(--space-4);
-  padding-top: var(--space-6);
-  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  gap: var(--space-3);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-border);
 
   @media (min-width: 640px) {
     flex-direction: row;
@@ -225,7 +193,14 @@ export default defineComponent({
 }
 
 .copyright {
-  font-size: var(--text-xs);
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+.build-tag {
+  margin-left: var(--space-3);
   color: var(--color-text-secondary);
 }
 
@@ -234,13 +209,13 @@ export default defineComponent({
   gap: var(--space-4);
 
   a {
-    font-size: var(--text-xs);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
     color: var(--color-text-secondary);
     text-decoration: none;
-    transition: color var(--transition-fast);
 
     &:hover {
-      color: rgba(244, 244, 245, 0.7);
+      color: var(--color-text-primary);
     }
   }
 }

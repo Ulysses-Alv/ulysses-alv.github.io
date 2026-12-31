@@ -1,47 +1,66 @@
 <template>
   <header class="site-header">
     <div class="header-inner container">
-      <!-- Logo -->
-      <a href="#" class="logo" aria-label="Ulises Alvarenga - home">
+      <router-link to="/" class="logo" aria-label="Ulises Alvarenga - home" @click="mobileOpen = false">
         <span class="logo-avatar">
-          <img src="/img/1694482121256.jpeg" alt="Ulises logo" width="32" height="32" />
+          <img src="/img/1694482121256.jpeg" alt="Ulises Alvarenga" width="28" height="28" />
         </span>
-        <span class="logo-name">Ulises</span>
-      </a>
+        <span class="logo-name">Ulises Alvarenga</span>
+      </router-link>
 
-      <!-- Desktop Nav -->
       <nav class="nav-desktop" aria-label="Primary">
-        <a href="#games" class="nav-link">Games</a>
-        <a href="#tools" class="nav-link">Tools</a>
-        <a href="#experience" class="nav-link">Experience</a>
-        <a href="mailto:ulises.j.alvarenga@gmail.com" target="_blank" rel="noopener noreferrer"
-          class="nav-link nav-link--cta">
-          Get in touch
+        <router-link to="/#games" class="nav-link">Games</router-link>
+        <router-link to="/case-studies/abduct-and-destroy" class="nav-link" active-class="nav-link--active">Case Studies</router-link>
+        <router-link to="/#tools" class="nav-link">Tools</router-link>
+        <router-link to="/#experience" class="nav-link">Experience</router-link>
+        <a
+          href="/cv/ulises-alvarenga-unity-vr-xr.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="nav-link nav-link--cv"
+        >
+          CV (PDF)
+        </a>
+        <a
+          href="mailto:ulises.j.alvarenga@gmail.com"
+          class="nav-link nav-link--cta"
+        >
+          Contact
         </a>
       </nav>
 
-      <!-- Mobile Nav Toggle -->
-      <input type="checkbox" id="nav-toggle" class="nav-toggle-input" aria-label="Toggle navigation" aria-controls="mobile-navigation" />
-      <label for="nav-toggle" class="nav-toggle-label" aria-label="Toggle navigation">
-        <span class="hamburger"></span>
-      </label>
+      <button
+        type="button"
+        class="nav-toggle-btn"
+        :aria-expanded="mobileOpen"
+        aria-controls="mobile-navigation"
+        aria-label="Toggle navigation"
+        @click="mobileOpen = !mobileOpen"
+      >
+        <span class="hamburger" :class="{ 'hamburger--open': mobileOpen }" aria-hidden="true"></span>
+      </button>
 
-      <!-- Mobile Nav Drawer -->
-      <nav id="mobile-navigation" class="nav-mobile" aria-label="Mobile navigation">
-        <a href="#games" class="nav-link">Games</a>
-        <a href="#tools" class="nav-link">Tools</a>
-        <a href="#experience" class="nav-link">Experience</a>
-        <a href="mailto:ulises.j.alvarenga@gmail.com" class="nav-link">Get in touch</a>
+      <nav v-show="mobileOpen" id="mobile-navigation" class="nav-mobile" aria-label="Mobile navigation">
+        <router-link to="/#games" class="nav-link" @click="mobileOpen = false">Games</router-link>
+        <router-link to="/case-studies/abduct-and-destroy" class="nav-link" active-class="nav-link--active" @click="mobileOpen = false">Case Studies</router-link>
+        <router-link to="/#tools" class="nav-link" @click="mobileOpen = false">Tools</router-link>
+        <router-link to="/#experience" class="nav-link" @click="mobileOpen = false">Experience</router-link>
+        <a href="/cv/ulises-alvarenga-unity-vr-xr.pdf" target="_blank" rel="noopener noreferrer" class="nav-link nav-link--cv" @click="mobileOpen = false">Download VR/XR CV (PDF)</a>
+        <a href="mailto:ulises.j.alvarenga@gmail.com" class="nav-link nav-link--cta" @click="mobileOpen = false">Contact</a>
       </nav>
     </div>
   </header>
 </template>
 
 <script lang="ts">
-import { defineComponent } from 'vue';
+import { defineComponent, ref } from 'vue';
 
 export default defineComponent({
   name: 'Header',
+  setup() {
+    const mobileOpen = ref(false);
+    return { mobileOpen };
+  },
 });
 </script>
 
@@ -53,25 +72,22 @@ export default defineComponent({
   position: sticky;
   top: 0;
   z-index: var(--z-sticky);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-  background: rgba(17, 27, 45, 0.7);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: #0E1219;
+  border-bottom: 1px solid var(--color-border-strong);
 }
 
 .header-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  height: 4rem; // 64px
+  height: 4rem;
   gap: var(--space-4);
 }
 
-// === Logo ===
 .logo {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: 0.65rem;
   text-decoration: none;
   flex-shrink: 0;
 }
@@ -80,16 +96,10 @@ export default defineComponent({
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--color-border-strong);
   overflow: hidden;
-  border: 1px solid var(--color-border);
-  transition: box-shadow var(--transition-base);
-
-  &:hover {
-    box-shadow: var(--glow-accent);
-  }
 
   img {
     width: 100%;
@@ -100,19 +110,19 @@ export default defineComponent({
 
 .logo-name {
   font-family: var(--font-display);
-  font-size: var(--text-lg);
-  font-weight: var(--font-semibold);
-  color: var(--color-white);
-  letter-spacing: -0.02em;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  letter-spacing: -0.01em;
+  line-height: 1;
 }
 
-// === Desktop Nav ===
 .nav-desktop {
   display: none;
   align-items: center;
-  gap: var(--space-1);
+  gap: 0.25rem;
 
-  @media (min-width: 768px) {
+  @media (min-width: 900px) {
     display: flex;
   }
 }
@@ -120,58 +130,67 @@ export default defineComponent({
 .nav-link {
   display: inline-flex;
   align-items: center;
-  border-radius: 9999px;
-  padding: 0.375rem 0.875rem;
-  font-size: var(--text-sm);
+  padding: 0.42rem 0.7rem;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
   font-weight: 500;
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
   text-decoration: none;
-  transition: color 0.2s ease, background 0.2s ease;
+  border: 1px solid transparent;
+  transition: color var(--transition-fast), background var(--transition-fast), border-color var(--transition-fast);
+  white-space: nowrap;
 
   &:hover {
-    color: var(--color-white);
-    background: rgba(255, 255, 255, 0.06);
+    color: var(--color-text-primary);
+    background: var(--color-surface);
+    border-color: var(--color-border);
   }
 
   &--active {
+    color: var(--color-text-primary);
+    background: var(--color-surface-raised);
+    border-color: var(--color-cobalt);
+  }
+
+  &--cv {
+    margin-left: 0.4rem;
+    background: var(--color-cobalt);
     color: var(--color-white);
-    background: rgba(255, 255, 255, 0.1);
+    border-color: var(--color-cobalt);
+    font-family: var(--font-display);
+    font-weight: 600;
+
+    &:hover {
+      background: var(--color-cobalt-hover);
+      border-color: var(--color-accent);
+      color: var(--color-white);
+    }
   }
 
   &--cta {
-    color: var(--color-white);
-    background: var(--color-button);
-    margin-left: 0.5rem;
+    color: var(--color-text-primary);
+    border-color: var(--color-border-strong);
 
     &:hover {
-      background: var(--color-button);
-      transform: translateY(-1px);
+      background: var(--color-text-primary);
+      color: var(--color-bg);
+      border-color: var(--color-text-primary);
     }
   }
 }
 
-// === Mobile Nav ===
-.nav-toggle-input {
-  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%);
-  @media (min-width: 768px) { display: none; }
-}
-.nav-toggle-input:focus-visible + .nav-toggle-label { outline: 2px solid var(--color-accent); outline-offset: 2px; }
-
-.nav-toggle-label {
+.nav-toggle-btn {
   display: flex;
   align-items: center;
   justify-content: center;
   width: 40px;
   height: 40px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
   cursor: pointer;
-  border-radius: var(--radius-md);
-  transition: background var(--transition-fast);
+  padding: 0;
 
-  &:hover {
-    background: rgba(255, 255, 255, 0.06);
-  }
-
-  @media (min-width: 768px) {
+  @media (min-width: 900px) {
     display: none;
   }
 }
@@ -180,8 +199,7 @@ export default defineComponent({
   position: relative;
   width: 18px;
   height: 2px;
-  background: rgba(244, 244, 245, 0.7);
-  border-radius: 1px;
+  background: var(--color-text-primary);
   transition: background var(--transition-fast);
 
   &::before,
@@ -191,55 +209,45 @@ export default defineComponent({
     left: 0;
     width: 18px;
     height: 2px;
-    background: rgba(244, 244, 245, 0.7);
-    border-radius: 1px;
+    background: var(--color-text-primary);
     transition: transform var(--transition-fast);
   }
 
-  &::before {
-    top: -5px;
-  }
+  &::before { top: -5px; }
+  &::after { top: 5px; }
 
-  &::after {
-    top: 5px;
-  }
-}
+  &--open {
+    background: transparent;
 
-// Show hamburger menu when checkbox is checked
-.nav-toggle-input:checked~.nav-toggle-label .hamburger {
-  background: transparent;
-
-  &::before {
-    transform: rotate(45deg) translate(3px, 3px);
-  }
-
-  &::after {
-    transform: rotate(-45deg) translate(3px, -3px);
+    &::before { transform: translateY(5px) rotate(45deg); }
+    &::after { transform: translateY(-5px) rotate(-45deg); }
   }
 }
 
 .nav-mobile {
-  display: none;
   position: absolute;
   top: 100%;
   left: 0;
   right: 0;
+  display: flex;
   flex-direction: column;
-  padding: var(--space-4) var(--space-6);
-  background: rgba(17, 27, 45, 0.95);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  gap: 0.25rem;
+  padding: var(--space-4);
+  background: #0E1219;
+  border-bottom: 1px solid var(--color-border-strong);
 
   .nav-link {
-    padding: var(--space-3) var(--space-4);
-    font-size: var(--text-base);
+    padding: 0.75rem 0.9rem;
+    font-size: 0.875rem;
   }
 
-  @media (max-width: 767px) {
-    .nav-toggle-input:checked~& {
-      display: flex;
-    }
+  .nav-link--cv {
+    margin-left: 0;
+    margin-top: 0.25rem;
+  }
+
+  @media (min-width: 900px) {
+    display: none;
   }
 }
 </style>

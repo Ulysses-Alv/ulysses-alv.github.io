@@ -1,12 +1,17 @@
 <template>
+  <LoadingScreen />
   <router-view />
 </template>
 
 <script lang="ts">
 import { defineComponent } from 'vue';
+import LoadingScreen from './components/LoadingScreen.vue';
 
 export default defineComponent({
   name: 'App',
+  components: {
+    LoadingScreen,
+  },
 });
 </script>
 
@@ -14,32 +19,18 @@ export default defineComponent({
 @import './css/variables.less';
 @import './css/design-system.less';
 
-// Dark gradient background via body pseudo-element
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  background: radial-gradient(
-    ellipse at top,
-    var(--color-bg-deep) 0%,
-    var(--color-bg) 50%,
-    var(--color-bg) 100%
-  );
-  pointer-events: none;
-}
-
-// Smooth scrolling
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
+  color-scheme: dark;
 }
 
 html, body {
   margin: 0;
   padding: 0;
-  background-color: var(--color-bg);
+  background-color: var(--color-space);
   min-height: 100vh;
+  overflow-x: clip;
 }
 
 #app {
@@ -49,6 +40,12 @@ html, body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   line-height: var(--leading-normal);
+  min-height: 100vh;
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
 </style>
